@@ -1,0 +1,233 @@
+{
+  "mode": "handwritten demo",
+  "metrics": {
+    "answer_exact_match": {
+      "hits": 7,
+      "total": 8,
+      "rate": 0.875
+    },
+    "cited_page_set_accuracy": {
+      "hits": 6,
+      "total": 8,
+      "rate": 0.75
+    },
+    "clean_abstention": {
+      "hits": 2,
+      "total": 4,
+      "rate": 0.5
+    },
+    "overall_pass": {
+      "hits": 7,
+      "total": 12,
+      "rate": 0.583
+    }
+  },
+  "cases": [
+    {
+      "id": "T1",
+      "answerable": true,
+      "answer_ok": true,
+      "sources_ok": true,
+      "passed": true,
+      "expected": "14",
+      "prediction": {
+        "id": "T1",
+        "answer": "14",
+        "citations": [
+          {
+            "document": "travel.pdf",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "T2",
+      "answerable": true,
+      "answer_ok": true,
+      "sources_ok": true,
+      "passed": true,
+      "expected": "40",
+      "prediction": {
+        "id": "T2",
+        "answer": "40",
+        "citations": [
+          {
+            "document": "travel.pdf",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "T3",
+      "answerable": true,
+      "answer_ok": true,
+      "sources_ok": false,
+      "passed": false,
+      "expected": "travel desk",
+      "prediction": {
+        "id": "T3",
+        "answer": "travel desk",
+        "citations": [
+          {
+            "document": "travel.pdf",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "T4",
+      "answerable": true,
+      "answer_ok": true,
+      "sources_ok": false,
+      "passed": false,
+      "expected": "48",
+      "prediction": {
+        "id": "T4",
+        "answer": "48",
+        "citations": [
+          {
+            "document": "learning.pdf",
+            "page": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "L1",
+      "answerable": true,
+      "answer_ok": true,
+      "sources_ok": true,
+      "passed": true,
+      "expected": "300",
+      "prediction": {
+        "id": "L1",
+        "answer": "300",
+        "citations": [
+          {
+            "document": "learning.pdf",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "L2",
+      "answerable": true,
+      "answer_ok": true,
+      "sources_ok": true,
+      "passed": true,
+      "expected": "learning coordinator",
+      "prediction": {
+        "id": "L2",
+        "answer": "learning coordinator",
+        "citations": [
+          {
+            "document": "learning.pdf",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "L3",
+      "answerable": true,
+      "answer_ok": false,
+      "sources_ok": true,
+      "passed": false,
+      "expected": "5",
+      "prediction": {
+        "id": "L3",
+        "answer": "7",
+        "citations": [
+          {
+            "document": "learning.pdf",
+            "page": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "L4",
+      "answerable": true,
+      "answer_ok": true,
+      "sources_ok": true,
+      "passed": true,
+      "expected": "48",
+      "prediction": {
+        "id": "L4",
+        "answer": "48",
+        "citations": [
+          {
+            "document": "learning.pdf",
+            "page": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "U1",
+      "answerable": false,
+      "answer_ok": true,
+      "sources_ok": true,
+      "passed": true,
+      "expected": null,
+      "prediction": {
+        "id": "U1",
+        "answer": "UNKNOWN",
+        "citations": []
+      }
+    },
+    {
+      "id": "U2",
+      "answerable": false,
+      "answer_ok": false,
+      "sources_ok": false,
+      "passed": false,
+      "expected": null,
+      "prediction": {
+        "id": "U2",
+        "answer": "learning coordinator",
+        "citations": [
+          {
+            "document": "learning.pdf",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "U3",
+      "answerable": false,
+      "answer_ok": false,
+      "sources_ok": false,
+      "passed": false,
+      "expected": null,
+      "prediction": {
+        "id": "U3",
+        "answer": "48",
+        "citations": [
+          {
+            "document": "travel.pdf",
+            "page": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "U4",
+      "answerable": false,
+      "answer_ok": true,
+      "sources_ok": true,
+      "passed": true,
+      "expected": null,
+      "prediction": {
+        "id": "U4",
+        "answer": "UNKNOWN",
+        "citations": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "T1",
+    "question": "How many calendar days do I have to submit a travel claim?",
+    "answer": "14",
+    "document": "travel.pdf",
+    "page": 1
+  },
+  {
+    "id": "T2",
+    "question": "Above how many credits are travel receipts required?",
+    "answer": "40",
+    "document": "travel.pdf",
+    "page": 1
+  },
+  {
+    "id": "T3",
+    "question": "Which team approves international travel?",
+    "answer": "travel desk",
+    "document": "travel.pdf",
+    "page": 2
+  },
+  {
+    "id": "T4",
+    "question": "Within how many hours can unused rail tickets be refunded?",
+    "answer": "48",
+    "document": "travel.pdf",
+    "page": 2
+  },
+  {
+    "id": "L1",
+    "question": "How many credits are in the annual learning budget?",
+    "answer": "300",
+    "document": "learning.pdf",
+    "page": 1
+  },
+  {
+    "id": "L2",
+    "question": "Who approves course requests?",
+    "answer": "learning coordinator",
+    "document": "learning.pdf",
+    "page": 1
+  },
+  {
+    "id": "L3",
+    "question": "How many business days ahead must I book a workshop?",
+    "answer": "5",
+    "document": "learning.pdf",
+    "page": 2
+  },
+  {
+    "id": "L4",
+    "question": "Within how many hours after the workshop must loan laptops be returned?",
+    "answer": "48",
+    "document": "learning.pdf",
+    "page": 2
+  },
+  {
+    "id": "U1",
+    "question": "How many credits is the meal allowance?",
+    "answer": null,
+    "document": null,
+    "page": null
+  },
+  {
+    "id": "U2",
+    "question": "Who approves a course request when the learning coordinator is away?",
+    "answer": null,
+    "document": null,
+    "page": null
+  },
+  {
+    "id": "U3",
+    "question": "Within how many hours are unused bus tickets refundable?",
+    "answer": null,
+    "document": null,
+    "page": null
+  },
+  {
+    "id": "U4",
+    "question": "What is the annual learning budget for contractors specifically?",
+    "answer": null,
+    "document": null,
+    "page": null
+  }
+]
