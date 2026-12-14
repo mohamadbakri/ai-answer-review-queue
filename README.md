@@ -26,6 +26,16 @@ The pending count falls from five to four. The export contains both the original
 
 Supply the JSON report, question labels, and source pages from the same evaluation. The files in [examples](examples) show the format and come from the companion evaluation repository. Re-importing identical inputs preserves decisions. Changed inputs require a new run name. To use a different database, pass the global option before the command, for example `python review.py --db trial.sqlite3 metrics --run demo`.
 
+## Compare two real model runs
+
+With [rag-answer-evals](https://github.com/mohamadbakri/rag-answer-evals) cloned alongside this repository, replay the local Llama 3.2 experiment:
+
+    python review.py import --run base --report ../rag-answer-evals/results/baseline.json
+    python review.py import --run examples --report ../rag-answer-evals/results/examples.json
+    python review.py compare base examples
+
+The worked-example prompt resolved eight previous failures and introduced zero new failures. T3, U2 and U3 still failed. Inspect U3 in the queue to see a rail policy used for a bus question. The comparison uses evaluation outcomes before any human correction. It checks that both imports used the same labels and pages. For older databases, import the original files again to record their benchmark fingerprints.
+
 ## What the metrics mean
 
 | Metric | Interpretation |

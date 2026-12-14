@@ -62,3 +62,17 @@ def test_correction_requires_replacement(db, inputs):
     with pytest.raises(ValueError, match="replacement"):
         review.decide(db, "baseline", "T4", "Sam", "correct", "Wrong page.")
     assert review.status(db, "baseline")["pending"] == 5
+
+
+def test_change_tracking_and_corpus_mismatch(db, inputs):
+    review.import_run(db, "first", *inputs)
+    row = next(row for row in inputs[0]["cases"] if row["id"] == "T4")
+    row.update(sources_ok=True, passed=True)
+    row["prediction"]["citations"][0]["document"] = "travel.pdf"
+    review.import_run(db, "second", *inputs)
+    assert review.compare(db, "first", "second")["resolved"] == ["T4"]
+    assert review.compare(db, "second", "first")["new_failures"] == ["T4"]
+    inputs[2]["travel.pdf"][0] = "New policy version"
+    review.import_run(db, "other", *inputs)
+    with pytest.raises(ValueError, match="same labels"):
+        review.compare(db, "first", "other")

@@ -18,6 +18,9 @@ def connect(path):
         CREATE TABLE IF NOT EXISTS runs (
             name TEXT PRIMARY KEY, digest TEXT NOT NULL, total INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS benchmarks (
+            run TEXT PRIMARY KEY REFERENCES runs(name), fingerprint TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS cases (
             run TEXT NOT NULL REFERENCES runs(name), case_id TEXT NOT NULL,
             reason TEXT NOT NULL, context TEXT NOT NULL,
@@ -87,6 +90,9 @@ def import_run(db, name, report, labels, pages):
         if not added:
             if db.execute("SELECT digest FROM runs WHERE name=?", (name,)).fetchone()[0] != digest:
                 raise ValueError("That run name already identifies different inputs. Choose a new name.")
+        fingerprint = hashlib.sha256(json.dumps([labels, pages], sort_keys=True).encode()).hexdigest()
+        db.execute("INSERT OR IGNORE INTO benchmarks VALUES (?, ?)", (name, fingerprint))
+        if not added:
             return {"run": name, "new_cases": 0, "already_imported": True}
         db.executemany("INSERT INTO cases(run, case_id, reason, context) VALUES (?, ?, ?, ?)", pending)
     return {"run": name, "new_cases": len(pending), "already_imported": False}
@@ -146,6 +152,29 @@ def records(db, run, pending_only):
     return result
 
 
+def compare(db, baseline, candidate):
+    """Track changed failure IDs for runs evaluated on identical labeled questions."""
+    for name in (baseline, candidate):
+        require_run(db, name)
+    fingerprints = dict(db.execute("SELECT run, fingerprint FROM benchmarks WHERE run IN (?, ?)",
+                                   (baseline, candidate)))
+    if baseline not in fingerprints or candidate not in fingerprints:
+        raise ValueError("Re-import both original reports to register their benchmark fingerprints.")
+    if fingerprints[baseline] != fingerprints[candidate]:
+        raise ValueError("Compare runs with the same labels and source pages.")
+    changes = {"resolved": [], "new_failures": [], "persistent": []}
+    for row in db.execute("""
+        SELECT case_id, max(run = ?) AS old_failure, max(run = ?) AS new_failure
+        FROM cases WHERE run IN (?, ?) GROUP BY case_id ORDER BY case_id
+    """, (baseline, candidate, baseline, candidate)):
+        if row["old_failure"] and row["new_failure"]:
+            category = "persistent"
+        else:
+            category = "resolved" if row["old_failure"] else "new_failures"
+        changes[category].append(row["case_id"])
+    return changes
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", default="reviews.sqlite3")
@@ -163,6 +192,9 @@ def main():
         subs.add_parser(cmd)
     for cmd in subs.choices.values():
         cmd.add_argument("--run", required=True)
+    comparison = subs.add_parser("compare", help="Compare failure IDs for the same benchmark.")
+    comparison.add_argument("baseline")
+    comparison.add_argument("candidate")
     args = parser.parse_args()
     with closing(connect(args.db)) as db:
         if args.command == "import":
@@ -172,6 +204,8 @@ def main():
         elif args.command == "decide":
             result = decide(db, args.run, args.case_id, args.reviewer, args.outcome,
                             args.note, args.replacement)
+        elif args.command == "compare":
+            result = compare(db, args.baseline, args.candidate)
         elif args.command == "metrics":
             result = status(db, args.run)
         else:
